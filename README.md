@@ -1,12 +1,10 @@
 # Aniimo Linux crash fix
 
-Aniimo crashes about 20 seconds after launch on Linux, right as it logs in. No error box — the
-window just disappears.
+Aniimo crashes about 20 seconds after launch on Linux. This fixes it.
 
-**It is not the anticheat and it is not your GPU driver.** It is a bug in Wine's crypto DLL, and
-two registry values inside the game's own Proton prefix work around it.
-
-Switching Proton versions does not help. The bug is in every current Wine build.
+The cause is a bug in Wine's `rsaenh.dll`, not the anticheat. The fix is two registry values in
+the game's own Proton prefix. Switching Proton versions does not help — the bug is in every
+current Wine build.
 
 ## Quick fix
 
