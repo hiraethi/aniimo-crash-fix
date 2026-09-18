@@ -69,6 +69,9 @@ Almost no output means it worked. On Flatpak Steam the middle path is
 
 `aniimo-undo.reg` reverses it.
 
+If you already use **protontricks** (or winetricks against a Proton prefix), importing the `.reg`
+through that works just as well — it is the same registry change either way.
+
 ## What it changes, exactly
 
 Two values, both inside Aniimo's own Wine prefix:
@@ -122,7 +125,15 @@ This belongs upstream in Wine, `dlls/rsaenh/rsaenh.c`:
 
 ## A simpler variant
 
-Another player found that setting the *Enhanced* provider's `Type` to `24` also stops the crash.
+[u/Emodzmods](https://www.reddit.com/user/Emodzmods/) found independently that setting the
+*Enhanced* provider's `Type` to `24` also stops the crash:
+
+```
+[HKEY_LOCAL_MACHINE\Software\Microsoft\Cryptography\Defaults\Provider\Microsoft Enhanced Cryptographic Provider v1.0]
+"Image Path"="rsaenh.dll"
+"Type"=dword:00000018
+```
+
 That works for a different reason: Wine then refuses the provider outright with
 `NTE_PROV_TYPE_NO_MATCH`, the game's failure path runs, and the hash is never attempted.
 
