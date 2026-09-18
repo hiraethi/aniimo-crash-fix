@@ -1,0 +1,12 @@
+Windows Registry Editor Version 5.00
+
+; Aniimo Linux crash fix.
+; Routes PROV_RSA_FULL to the Wine provider personality that has SHA-256,
+; so the game's HMAC-SHA256 succeeds instead of crashing.
+; Each [bracketed] key path below is ONE single line.
+
+[HKEY_LOCAL_MACHINE\Software\Microsoft\Cryptography\Defaults\Provider\Microsoft Enhanced RSA and AES Cryptographic Provider (Prototype)]
+"Type"=dword:00000001
+
+[HKEY_LOCAL_MACHINE\Software\Microsoft\Cryptography\Defaults\Provider Types\Type 001]
+"Name"="Microsoft Enhanced RSA and AES Cryptographic Provider (Prototype)"

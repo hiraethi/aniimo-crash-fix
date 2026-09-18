@@ -1,0 +1,9 @@
+Windows Registry Editor Version 5.00
+
+; Undo for aniimo.reg - restores Wine's stock crypto provider defaults.
+
+[HKEY_LOCAL_MACHINE\Software\Microsoft\Cryptography\Defaults\Provider\Microsoft Enhanced RSA and AES Cryptographic Provider (Prototype)]
+"Type"=dword:00000018
+
+[HKEY_LOCAL_MACHINE\Software\Microsoft\Cryptography\Defaults\Provider Types\Type 001]
+"Name"="Microsoft Enhanced Cryptographic Provider v1.0"
