@@ -24,18 +24,19 @@ die()  { printf '  \033[31mFAIL\033[0m %s\n' "$*" >&2; exit 1; }
 # exits, so the change can land a moment after regedit returns.
 wait_for() {   # wait_for <grep-pattern> <seconds>
     local i=0
-    while [ "$i" -lt "$2" ]; do
+    local attempts=$(( $2 * 10 ))
+    while [ "$i" -lt "$attempts" ]; do
         grep -qF "$1" "$SYSREG" && return 0
-        sleep 1; i=$((i + 1))
+        sleep 0.1; i=$((i + 1))
     done
     return 1
 }
 
 wait_for_wineserver_exit() {
     local i=0
-    while [ "$i" -lt 20 ]; do
+    while [ "$i" -lt 200 ]; do
         pgrep -x wineserver >/dev/null 2>&1 || return 0
-        sleep 1; i=$((i + 1))
+        sleep 0.1; i=$((i + 1))
     done
     return 0
 }
